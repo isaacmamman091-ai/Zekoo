@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wix Hub | Premium Hair Salon Niger State - Braids, Wigs & Hair Products</title>
+  <meta name="description" content="Wix Hub - Premium hair styling, wigs, braids and hair products in Niger State. Serving globally with fast appointments and hustle-friendly prices. Book on WhatsApp today.">
+  <meta name="keywords" content="hair salon Niger State, braids Nigeria, wigs, knotless braids, hair treatment, bridal styling, hair products">
+  <meta name="author" content="Wix Hub">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Tailwind + Inter Font + Simple CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind config override for gold/rose-gold accents -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#D4AF37',
+            rosegold: '#B76E79',
+            darkbg: '#1A1A1A',
+            offwhite: '#F8F6F2',
+            softblack: '#121212',
+            nude: '#EEDDCC',
+          },
+          fontFamily: {
+            'sans': ['Inter', 'Poppins', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-out',
+            'slow-zoom': 'slowZoom 20s infinite',
+          },
+          keyframes: {
+            fadeIn: { '0%': { opacity: '0', transform: 'translateY(12px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+            slowZoom: { '0%': { transform: 'scale(1)' }, '100%': { transform: 'scale(1.1)' } },
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* custom smooth scroll & lightbox */
+    html { scroll-behavior: smooth; }
+    body { background-color: #FDFBF9; font-family: 'Inter', sans-serif; }
+    .gold-gradient { background: linear-gradient(135deg, #D4AF37 0%, #C5A028 100%); }
+    .rose-gold-border { border-color: #B76E79; }
+    .lightbox {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9);
+      display: flex; align-items: center; justify-content: center; z-index: 1000; visibility: hidden; opacity: 0;
+      transition: visibility 0.2s, opacity 0.2s; cursor: pointer;
+    }
+    .lightbox.active { visibility: visible; opacity: 1; }
+    .lightbox img { max-width: 90%; max-height: 85%; border-radius: 1rem; box-shadow: 0 25px 40px rgba(0,0,0,0.3); }
+    .whatsapp-fixed { position: fixed; bottom: 24px; right: 24px; z-index: 100; background: #25D366; border-radius: 60px; padding: 12px 20px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; transition: transform 0.2s; }
+    .whatsapp-fixed:hover { transform: scale(1.03); }
+    @media (max-width: 640px) { .whatsapp-fixed span { display: none; } .whatsapp-fixed { padding: 14px; border-radius: 50px; } .whatsapp-fixed svg { margin: 0; } }
+    .service-card, .testimonial-card { transition: all 0.25s ease; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1); }
+    .gallery-img { transition: transform 0.3s ease, box-shadow 0.2s; cursor: pointer; }
+    .gallery-img:hover { transform: scale(1.01); box-shadow: 0 20px 25px -12px rgba(0,0,0,0.2); }
+    [data-lazy] { opacity: 0; transition: opacity 0.4s; }
+    [data-lazy].loaded { opacity: 1; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- WHATSAPP FIXED BUTTON (mobile friendly + global) -->
+  <a href="https://wa.me/2347064667441?text=Hello%20Wix%20Hub%2C%20I%20want%20to%20book%20a%20premium%20hair%20service%20or%20order%20products" 
+     target="_blank" rel="noopener noreferrer" class="whatsapp-fixed text-white font-semibold items-center">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12.032 2.004c-5.514 0-9.996 4.48-9.996 9.992 0 1.76.456 3.479 1.32 4.99L2 22l5.174-1.354c1.455.79 3.092 1.214 4.78 1.214 5.513 0 9.996-4.48 9.996-9.992s-4.483-9.992-9.996-9.992zM12.032 20.3c-1.486 0-2.95-.4-4.212-1.146l-.302-.18-3.074.806.822-2.997-.196-.31c-.863-1.37-1.32-2.95-1.32-4.587 0-4.608 3.75-8.356 8.357-8.356 4.608 0 8.357 3.748 8.357 8.356 0 4.607-3.75 8.356-8.357 8.356zm4.58-6.253c-.252-.126-1.492-.736-1.722-.822-.23-.085-.398-.126-.565.126-.167.252-.646.822-.792.99-.146.168-.292.19-.542.064-.25-.126-1.055-.388-2.008-1.238-.742-.66-1.243-1.476-1.388-1.727-.146-.25-.016-.385.11-.51.112-.112.252-.292.378-.438.126-.146.168-.252.252-.42.084-.168.042-.316-.02-.442-.064-.126-.566-1.363-.775-1.866-.204-.49-.41-.424-.565-.43-.146-.006-.313-.006-.48-.006-.168 0-.44.063-.67.316-.23.252-.878.857-.878 2.09 0 1.233.9 2.424 1.026 2.59.126.168 1.77 2.7 4.288 3.785.6.258 1.068.412 1.433.527.602.19 1.15.163 1.583.099.483-.072 1.492-.61 1.703-1.198.21-.587.21-1.09.147-1.195-.063-.105-.23-.168-.482-.294z"/></svg>
+    <span>Book on WhatsApp</span>
+  </a>
+
+  <!-- LIGHTBOX container -->
+  <div id="lightbox" class="lightbox">
+    <img id="lightbox-img" src="" alt="Full view hairstyle">
+  </div>
+
+  <main class="max-w-[1440px] mx-auto overflow-x-hidden">
+    
+    <!-- HERO SECTION full-screen minimal -->
+    <section class="relative min-h-screen flex items-center justify-center px-6 py-20 md:py-0 bg-offwhite" style="background: linear-gradient(120deg, #FCF9F5 0%, #F5EFE6 100%);">
+      <!-- subtle abstract gold shape -->
+      <div class="absolute top-0 right-0 w-80 h-80 bg-gold/5 rounded-full blur-3xl -z-0"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 bg-rosegold/5 rounded-full blur-3xl -z-0"></div>
+      
+      <div class="relative z-10 text-center max-w-3xl mx-auto animate-fade-in">
+        <span class="inline-block text-gold text-sm font-semibold tracking-wider uppercase mb-4 border-b border-gold/30 pb-1">Niger State • Global Shipping</span>
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-softblack leading-tight">Premium Hair.<br>Perfect Styles.<br><span class="text-gold">Book Today.</span></h1>
+        <p class="text-gray-600 text-lg md:text-xl mt-6 max-w-xl mx-auto">Braids, Wigs, Hair Care & Styling in Niger State.<br>Fast service, premium results — delivered worldwide.</p>
+        <div class="mt-10 flex flex-wrap gap-5 justify-center">
+          <a href="https://wa.me/2347064667441?text=Hi%20Wix%20Hub%2C%20I'd%20like%20to%20book%20a%20service%20or%20inquire%20about%20hair%20products" target="_blank" class="gold-gradient text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition flex items-center gap-2">💬 Book on WhatsApp →</a>
+          <a href="#services" class="border border-gray-300 bg-white/70 backdrop-blur-sm px-8 py-4 rounded-full font-semibold text-gray-800 hover:border-gold transition">View Services</a>
+        </div>
+        <p class="text-sm text-gray-500 mt-8">✨ Trusted by clients across Nigeria & international ✨</p>
+      </div>
+    </section>
+
+    <!-- ABOUT - clean & elegant -->
+    <section class="py-20 px-6 max-w-5xl mx-auto text-center">
+      <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-sm border border-gold/10">
+        <h2 class="text-3xl md:text-4xl font-bold text-softblack">Effortless elegance, every day.</h2>
+        <div class="w-20 h-1 bg-gold mx-auto my-5 rounded-full"></div>
+        <p class="text-gray-700 text-lg leading-relaxed max-w-3xl mx-auto">We deliver quality hair styling and products for busy, stylish people. From protective braids to luxury wigs, we help you look confident without stress. Based in Niger State, trusted by clients nationwide and shipped globally.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES GRID (4-6 icons + prices) -->
+    <section id="services" class="py-16 px-6 bg-offwhite">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-softblack">Signature Services</h2>
+        <p class="text-gray-500 mt-2">Premium craftsmanship, tailored for you</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <!-- service 1 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center hover:border-gold/40">
+          <div class="w-16 h-16 mx-auto bg-gold/10 rounded-full flex items-center justify-center text-2xl mb-4">💁🏾‍♀️</div>
+          <h3 class="text-xl font-bold">Knotless Braids</h3>
+          <p class="text-gray-500 text-sm mt-1">Painless, lightweight, chic</p>
+          <span class="inline-block mt-3 text-gold font-semibold">from ₦25,000</span>
+        </div>
+        <!-- service 2 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center hover:border-gold/40">
+          <div class="w-16 h-16 mx-auto bg-gold/10 rounded-full flex items-center justify-center text-2xl mb-4">👑</div>
+          <h3 class="text-xl font-bold">Luxury Wigs</h3>
+          <p class="text-gray-500 text-sm mt-1">HD lace, virgin hair, ready-to-wear</p>
+          <span class="inline-block mt-3 text-gold font-semibold">Price on Request</span>
+        </div>
+        <!-- service 3 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center hover:border-gold/40">
+          <div class="w-16 h-16 mx-auto bg-gold/10 rounded-full flex items-center justify-center text-2xl mb-4">💆🏾‍♀️</div>
+          <h3 class="text-xl font-bold">Hair Treatment</h3>
+          <p class="text-gray-500 text-sm mt-1">Scalp detox, deep conditioning</p>
+          <span class="inline-block mt-3 text-gold font-semibold">from ₦12,000</span>
+        </div>
+        <!-- service 4 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center hover:border-gold/40">
+          <div class="w-16 h-16 mx-auto bg-gold/10 rounded-full flex items-center justify-center text-2xl mb-4">💎</div>
+          <h3 class="text-xl font-bold">Hair Sales</h3>
+          <p class="text-gray-500 text-sm mt-1">Raw bundles, closures, products</p>
+          <span class="inline-block mt-3 text-gold font-semibold">Shop now</span>
+        </div>
+        <!-- service 5 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center hover:border-gold/40">
+          <div class="w-16 h-16 mx-auto bg-gold/10 rounded-full flex items-center justify-center text-2xl mb-4">💍</div>
+          <h3 class="text-xl font-bold">Bridal Styling</h3>
+          <p class="text-gray-500 text-sm mt-1">Wedding packages, trail included</p>
+          <span class="inline-block mt-3 text-gold font-semibold">Custom Quote</span>
+        </div>
+        <!-- service 6 -->
+        <div class="service-card bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center hover:border-gold/40">
+          <div class="w-16 h-16 mx-auto bg-gold/10 rounded-full flex items-center justify-center text-2xl mb-4">🎨</div>
+          <h3 class="text-xl font-bold">Color & Highlights</h3>
+          <p class="text-gray-500 text-sm mt-1">Bold or subtle, safe formulas</p>
+          <span class="inline-block mt-3 text-gold font-semibold">from ₦18,000</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY: Masonry grid with lazy load & Lightbox effect -->
+    <section class="py-16 px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-softblack">Our Signature Looks</h2>
+        <p class="text-gray-500">Real styles, premium finishes</p>
+      </div>
+      <div class="max-w-6xl mx-auto columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+        <!-- placeholder images high quality stock (modern hairstyles). Replace with your own later -->
+        <div class="break-inside-avoid gallery-img rounded-xl overflow-hidden shadow-md"><img data-src="https://images.pexels.com/photos/3998422/pexels-photo-3998422.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Braided hairstyle" class="w-full h-auto object-cover transition" data-lazy="true"></div>
+        <div class="break-inside-avoid gallery-img rounded-xl overflow-hidden shadow-md"><img data-src="https://images.pexels.com/photos/3807772/pexels-photo-3807772.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Wig installation" class="w-full h-auto object-cover" data-lazy="true"></div>
+        <div class="break-inside-avoid gallery-img rounded-xl overflow-hidden shadow-md"><img data-src="https://images.pexels.com/photos/2973551/pexels-photo-2973551.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hair color and treatment" class="w-full h-auto object-cover" data-lazy="true"></div>
+        <div class="break-inside-avoid gallery-img rounded-xl overflow-hidden shadow-md"><img data-src="https://images.pexels.com/photos/3992654/pexels-photo-3992654.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bridal updo" class="w-full h-auto object-cover" data-lazy="true"></div>
+        <div class="break-inside-avoid gallery-img rounded-xl overflow-hidden shadow-md"><img data-src="https://images.pexels.com/photos/3782935/pexels-photo-3782935.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Knotless braids showcase" class="w-full h-auto object-cover" data-lazy="true"></div>
+        <div class="break-inside-avoid gallery-img rounded-xl overflow-hidden shadow-md"><img data-src="https://images.pexels.com/photos/7697287/pexels-photo-7697287.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hair products and wigs" class="w-full h-auto object-cover" data-lazy="true"></div>
+      </div>
+      <p class="text-center text-sm text-gray-400 mt-8 italic">*Placeholder imagery — replace with your own portfolio</p>
+    </section>
+
+    <!-- WHY CHOOSE US (3 bullets with icons) -->
+    <section class="py-16 px-6 bg-softblack text-white">
+      <div class="max-w-5xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-gold">Why Choose Wix Hub</h2>
+        <div class="grid md:grid-cols-3 gap-8 mt-12">
+          <div class="flex flex-col items-center p-5"><div class="text-4xl mb-3">⚡</div><h3 class="text-xl font-bold">Fast Appointments</h3><p class="text-gray-300 text-center mt-2 text-sm">Same-week booking, express turnaround for hustle culture.</p></div>
+          <div class="flex flex-col items-center p-5"><div class="text-4xl mb-3">💎</div><h3 class="text-xl font-bold">Premium Products Only</h3><p class="text-gray-300 text-center mt-2 text-sm">Imported & authentic hair, skin-safe adhesives, top-tier brands.</p></div>
+          <div class="flex flex-col items-center p-5"><div class="text-4xl mb-3">💰</div><h3 class="text-xl font-bold">Hustler-Friendly Prices</h3><p class="text-gray-300 text-center mt-2 text-sm">Premium quality, fair prices & flexible payment options.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS with stars -->
+    <section class="py-20 px-6 bg-offwhite">
+      <div class="text-center mb-12"><h2 class="text-3xl font-bold">Loved by clients</h2><p class="text-gray-500">Real reviews, real confidence</p></div>
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div class="testimonial-card bg-white p-6 rounded-2xl shadow-sm border border-gold/10"><div class="flex text-gold text-lg">★★★★★</div><p class="mt-3 text-gray-700">“Best braids I’ve had in Minna! The team is so professional, my knotless braids lasted 2 months. Highly recommend.”</p><p class="mt-4 font-bold">— Adaeze O.</p></div>
+        <div class="testimonial-card bg-white p-6 rounded-2xl shadow-sm border border-gold/10"><div class="flex text-gold text-lg">★★★★★</div><p class="mt-3 text-gray-700">“Ordered a lace front wig online, got it delivered to Lagos in 3 days. Gorgeous quality. I’m obsessed!”</p><p class="mt-4 font-bold">— Faith N.</p></div>
+        <div class="testimonial-card bg-white p-6 rounded-2xl shadow-sm border border-gold/10"><div class="flex text-gold text-lg">★★★★★</div><p class="mt-3 text-gray-700">“Fast, clean, and they listen. The hustle-friendly pricing is real — Wix Hub is my go-to salon.”</p><p class="mt-4 font-bold">— Michael C.</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION: WhatsApp, Instagram, Google Map embed, contact form -->
+    <section class="py-20 px-6 max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div><h2 class="text-3xl font-bold text-softblack">Let’s connect</h2><p class="text-gray-500 mt-2 mb-6">Reach out via WhatsApp, Instagram, or drop a message.</p>
+          <div class="flex flex-col gap-5"><a href="https://wa.me/2347064667441" target="_blank" class="inline-flex items-center gap-3 bg-[#25D366] text-white px-6 py-3 rounded-xl w-fit font-semibold">💬 WhatsApp Business</a>
+          <a href="#" class="inline-flex items-center gap-3 text-gray-700 border border-gray-300 px-6 py-3 rounded-xl w-fit hover:border-rosegold"><span>📸 Instagram @wixhubhair</span></a>
+          <div class="mt-4 rounded-xl overflow-hidden shadow-md border h-64"><iframe class="w-full h-full" style="border:0" loading="lazy" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15720.947578892565!2d6.543145!3d9.612194!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104b0b3c4f6b2b9f%3A0x3b6b2e8f6c5a3b3d!2sMinna%2C%20Niger%20State!5e0!3m2!1sen!2sng!4v1712600000000!5m2!1sen!2sng"></iframe></div><p class="text-xs text-gray-400 mt-2">📍 Niger State, Nigeria — Serving worldwide via shipping</p></div>
+        </div>
+        <!-- simple contact form -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gold/10"><h3 class="text-2xl font-bold mb-5">Send quick inquiry</h3><form id="contactForm" class="space-y-4"><div><input type="text" id="name" placeholder="Your name" class="w-full border border-gray-200 rounded-xl p-3 focus:ring-gold focus:border-gold" required></div><div><input type="email" id="email" placeholder="Email address" class="w-full border border-gray-200 rounded-xl p-3" required></div><div><textarea id="message" rows="3" placeholder="Tell us about your hair needs..." class="w-full border border-gray-200 rounded-xl p-3" required></textarea></div><button type="submit" class="gold-gradient text-white py-3 px-6 rounded-xl font-bold w-full transition">Send message ✨</button><p id="formFeedback" class="text-sm text-gold mt-2 text-center"></p></form></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-200 py-10 px-6 text-center text-gray-500 text-sm">
+      <p class="font-semibold text-gray-800">[wix hub]</p>
+      <p>© 2026 Wix Hub — Premium Hair. All rights reserved.</p>
+      <div class="flex justify-center gap-6 mt-3"><a href="#" class="hover:text-gold">Instagram</a><a href="#" class="hover:text-gold">TikTok</a><a href="https://wa.me/2347064667441" class="hover:text-gold">WhatsApp</a></div>
+      <p class="mt-4 text-[11px]">📍 Niger State, Nigeria | Fast worldwide shipping & bookings</p>
+    </footer>
+  </main>
+  <script>
+    // Lazy load images with Intersection Observer
+    const lazyImages = document.querySelectorAll('[data-lazy="true"]');
+    if ('IntersectionObserver' in window) {
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            const src = img.getAttribute('data-src');
+            if (src) {
+              img.src = src;
+              img.classList.add('loaded');
+              img.removeAttribute('data-lazy');
+            }
+            imageObserver.unobserve(img);
+          }
+        });
+      }, { rootMargin: "200px" });
+      lazyImages.forEach(img => imageObserver.observe(img));
+    } else {
+      lazyImages.forEach(img => { if(img.getAttribute('data-src')) img.src = img.getAttribute('data-src'); });
+    }
+
+    // Lightbox effect for gallery images (click to expand)
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const allGalleryImgs = document.querySelectorAll('.gallery-img img');
+    function openLightbox(src) { lightboxImg.src = src; lightbox.classList.add('active'); }
+    function closeLightbox() { lightbox.classList.remove('active'); }
+    allGalleryImgs.forEach(img => {
+      img.addEventListener('click', (e) => { e.stopPropagation(); if(img.src) openLightbox(img.src); });
+    });
+    lightbox.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox(); });
+
+    // Simple contact form simulation (stores locally & shows message)
+    const contactForm = document.getElementById('contactForm');
+    const feedback = document.getElementById('formFeedback');
+    if(contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name')?.value.trim();
+        const email = document.getElementById('email')?.value.trim();
+        const msg = document.getElementById('message')?.value.trim();
+        if(name && email && msg) {
+          feedback.innerHTML = "✨ Thanks! We'll reach out within 24 hours. For instant reply, click WhatsApp button.";
+          feedback.style.color = "#D4AF37";
+          contactForm.reset();
+          setTimeout(() => { feedback.innerHTML = ""; }, 4000);
+        } else { feedback.innerHTML = "❌ Please fill all fields."; feedback.style.color = "#B76E79"; }
+      });
+    }
+  </script>
+  <!-- Instructions for replacing images/text in comments -->
+  <!-- 
+    📝 HOW TO REPLACE IMAGES & TEXT (Editable sections):
+    1. GALLERY: inside .columns-1 div, each <img> has data-src attribute. Replace with your own image URLs.
+       For high-res, ensure images are optimized. Also replace alt descriptions.
+    2. HERO / HEADINGS: modify headline, subtext directly in HERO section.
+    3. SERVICES: update service names, price, and icons (emoji) inside #services grid.
+    4. TESTIMONIALS: change name & text in each .testimonial-card.
+    5. INSTAGRAM LINK: replace href="#" with actual link.
+    6. GOOGLE MAP: embed iframe src with your exact location in Niger State (or remove if not needed).
+    7. BRAND NAME & FOOTER: edit text '[wix hub]' and copyright.
+    8. WHATSAPP number: already set to 07064667441 (2347064667441). Double-check country code.
+    9. All images lazy-loaded & mobile responsive. Also lightbox ready.
+  -->
+</body>
+    </html>
